@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- The HAL is built with an explicit `-O3` and Meson ThinLTO (Mesa only
+  permits `b_lto` through its `allow-broken-lto` override, which the build
+  sets); the mesa build dir records the Meson build flags
+  (`.meson-build-flags`) and is recreated when they change, so objects
+  compiled with different flags are never reused.
 - Module versioning is now derived from the Mesa `VERSION` file instead of
   being hardcoded in `module/module.prop`: the pack phase stamps `version`
   (verbatim) and `versionCode` (digits only) into the staged `module.prop`,

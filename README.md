@@ -76,7 +76,11 @@ and copied into the source tree **only while it is being configured and
 compiled**; they are removed again afterwards so the mesa checkout stays
 clean.  The copies keep their stashed mtimes, so unchanged files do not make
 ninja re-run meson — steady-state builds go straight to ninja (sub-second
-no-op).
+no-op).  The HAL is compiled with `-O3` and ThinLTO (Mesa only allows
+`b_lto` through its `allow-broken-lto` override, which the build sets); the
+build directory also records the Meson build flags (`.meson-build-flags`),
+and changing the optimization level or LTO mode recreates it so object files
+built with the previous flags are never reused.
 
 `./build.sh clean` removes the staging directories and `out/`; `clean-all`
 additionally removes every cache slot under `turnip_workdir/` (symlinked

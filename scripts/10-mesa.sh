@@ -117,6 +117,27 @@ if [ -f "$mesabuild_dir/build.ninja" ]; then
     fi
 fi
 
+# Meson options that change code generation are fingerprinted too: ninja only
+# tracks command lines, so editing one of them would otherwise reuse object
+# files compiled with the previous flags.  -O3 is implied by
+# buildtype=release as well; pin it explicitly so a future buildtype change
+# cannot silently lower the optimization level of the shipped HAL.
+# allow-broken-lto is mandatory: Mesa's meson.build rejects b_lto outright
+# unless the unsupported-LTO override is set.
+meson_build_flags=(
+    -Dbuildtype=release
+    -Doptimization=3
+    -Db_lto=true
+    -Db_lto_mode=thin
+    -Dallow-broken-lto=true
+)
+meson_build_fingerprint="$(printf '%s\n' "${meson_build_flags[@]}")"
+if [ -f "$mesabuild_dir/build.ninja" ] \
+   && [ "$(cat "$mesabuild_dir/.meson-build-flags" 2>/dev/null)" != "$meson_build_fingerprint" ]; then
+    warn "build flags changed; recreating: $mesabuild_dir"
+    rm -rf "$mesabuild_dir"
+fi
+
 # --- cross/native files (stashed in the workdir; copied into the source ----
 # tree only for configure/compile and removed again afterwards) ------------
 mkdir -p "$WORKDIR"
@@ -194,7 +215,7 @@ if [ "$need_reconfigure" = "1" ]; then
         "$mesabuild_dir"
         --cross-file "android-aarch64.txt"
         --native-file "native.txt"
-        -Dbuildtype=release
+        "${meson_build_flags[@]}"
         -Dplatforms=android
         -Dplatform-sdk-version="$sdkver"
         -Dandroid-stub=true
@@ -220,6 +241,7 @@ fi
 
 # Record the toolchain this build dir was configured with.
 printf '%s\n' "$ndk_fp" > "$mesabuild_dir/.ndk-fingerprint"
+printf '%s\n' "$meson_build_fingerprint" > "$mesabuild_dir/.meson-build-flags"
 
 # --- compile --------------------------------------------------------------
 ninja_args=(-C "$mesabuild_dir")
