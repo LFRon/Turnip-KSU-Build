@@ -70,10 +70,10 @@ Everything needed from the network lives under `turnip_workdir/` in
 * Downloads go to `*.part` and are atomically renamed, so an interrupted
   fetch never leaves a half archive behind.
 
-`SDKVER` defaults to API 26 (Android 8.0) and is only the ELF loader/ABI
+`SDKVER` defaults to API 29 (Android 10) and is only the ELF loader/ABI
 floor: Mesa compiles the gralloc/metadata transports and newer-Android buffer
 support unconditionally and selects the available transport at runtime, so
-the same HAL covers Android 8 through current releases.
+the same HAL covers Android 10 through current releases.
 
 Meson cross/native files (`android-aarch64.txt`, `native.txt`) are generated
 from `config.sh` (`SDKVER`, NDK directory), stashed under `turnip_workdir/`

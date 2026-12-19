@@ -42,8 +42,8 @@ NDK_SHA256="${NDK_SHA256:-753611f410d002cfcd3f3dc2ef49aad532089d3180b436c060a90b
 
 # --- target / toolchain ---------------------------------------------------
 # ABI/loader floor only: gralloc/metadata transports are probed and selected
-# at runtime, so the same HAL covers Android 8 through current releases.
-sdkver="${SDKVER:-26}"
+# at runtime, so the same HAL covers Android 10 through current releases.
+sdkver="${SDKVER:-29}"
 
 # --- module version -------------------------------------------------------
 # Generated at pack time from $MESA_DIR/VERSION (version verbatim, versionCode
