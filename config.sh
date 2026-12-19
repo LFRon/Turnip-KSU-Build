@@ -41,7 +41,9 @@ ndkbin="${NDK_BIN:-$ndkdir/toolchains/llvm/prebuilt/linux-x86_64/bin}"
 NDK_SHA256="${NDK_SHA256:-753611f410d002cfcd3f3dc2ef49aad532089d3180b436c060a90bf0fcb64df2}"
 
 # --- target / toolchain ---------------------------------------------------
-sdkver="${SDKVER:-35}"   # load-bearing: stable-C gralloc backend + EFR gating
+# ABI/loader floor only: gralloc/metadata transports are probed and selected
+# at runtime, so the same HAL covers Android 8 through current releases.
+sdkver="${SDKVER:-26}"
 
 # --- module version -------------------------------------------------------
 # Generated at pack time from $MESA_DIR/VERSION (version verbatim, versionCode
